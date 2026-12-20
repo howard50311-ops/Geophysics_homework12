@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1202 重力實驗小站｜淺色手繪風紀錄</title>
+<meta name="description" content="1202 重力量測實驗：實驗過程、儀器介紹（Scintrex CG-6）、資料處理、實驗心得與對話紀錄。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yomogi&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ============ 導覽列 ============ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#home"><span class="dot">g</span>1202 重力實驗小站</a>
+    <nav class="nav" aria-label="頁面導覽">
+      <a href="#home" class="active">首頁</a>
+      <a href="#process">實驗過程</a>
+      <a href="#instrument">儀器介紹</a>
+      <a href="#data">資料處理</a>
+      <a href="#thoughts">實驗心得</a>
+      <a href="#chat">對話紀錄</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ Hero ============ -->
+<section id="home" class="hero">
+  <div class="hero-text">
+    <span class="badge">🌱 地球物理實驗・作業 12</span>
+    <h1>重力，<br>有<span class="mark">多</span><span class="mark2">重</span>？</h1>
+    <p class="lead">我們帶著一台 <strong>Scintrex CG-6 相對重力儀</strong>，沿著一條測線一站一站量，量出沿線 <strong>0.183 mGal</strong> 的重力變化；再用線性漂移修正把資料變成可以看的結果。</p>
+    <div class="btn-row">
+      <a class="btn" href="#process">🚶 開始看實驗</a>
+      <a class="btn blue" href="#data">📊 直接玩資料</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <svg class="doodle sun" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none" stroke="#e8b64a" stroke-width="3.4" stroke-linecap="round">
+        <circle cx="50" cy="50" r="19" fill="#ffe7a3"/>
+        <path d="M50 12v11M50 77v11M12 50h11M77 50h11M23 23l8 8M69 69l8 8M77 23l-8 8M31 69l-8 8"/>
+      </g>
+      <circle cx="43" cy="47" r="2.2" fill="#4a453d"/><circle cx="57" cy="47" r="2.2" fill="#4a453d"/>
+      <path d="M43 56q7 6 14 0" fill="none" stroke="#4a453d" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <svg class="doodle cloud" viewBox="0 0 120 60" aria-hidden="true">
+      <path d="M20 46q-12 0-12-11t13-11q3-14 18-14t19 12q8-7 18-3t10 15q13 0 13 12t-14 12z" fill="#e8f4fb" stroke="#8fb8cd" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="sticker s3">✏️ 點一下照片<br>會有驚喜！</div>
+
+    <figure class="polaroid hero-polaroid">
+      <span class="tape"></span>
+      <button class="photo-btn" id="heroPhoto" type="button" data-cap="CG-6 正面：螢幕上正顯示 01:47:18 的讀數畫面" aria-label="點一下 CG-6 照片">
+        <img src="8e7bae97-4ba5-4885-bb95-3a4aafde914d.jpg" alt="Scintrex CG-6 重力儀正面，螢幕顯示讀數">
+      </button>
+      <figcaption class="cap">SCINTREX CG-6 AUTOGRAV<br><span style="font-size:.82rem;color:var(--ink-soft);">2026/12/02 校園現地量測</span></figcaption>
+    </figure>
+
+    <div class="bubble-pop" id="heroBubble" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 數據小卡 ============ -->
+<div class="stats">
+  <div class="stat card wobbly reveal"><div class="num"><span class="count" data-target="15">15</span></div><div class="lbl">個設站（含基站 2 次）</div></div>
+  <div class="stat card wobbly2 reveal"><div class="num"><span class="count" data-target="75">75</span></div><div class="lbl">筆原始讀數</div></div>
+  <div class="stat card wobbly reveal"><div class="num"><span class="count" data-target="13">13</span></div><div class="lbl">個中間測點</div></div>
+  <div class="stat card wobbly2 reveal"><div class="num">91:39</div><div class="lbl">全程 1 小時 31 分 39 秒</div></div>
+  <div class="stat card wobbly reveal"><div class="num"><span class="count" data-target="0.183" data-dec="3">0.183</span><small>mGal</small></div><div class="lbl">沿測線重力下降量</div></div>
+</div>
+
+<!-- ============ 01 實驗過程 ============ -->
+<section id="process" class="sec">
+  <div class="sec-head reveal">
+    <span class="sec-num">01</span><h2>實驗過程</h2>
+    <p class="sec-sub">一支儀器、一條測線，從基站出發、一路量到測線另一端，再回到基站。每一站都做一樣的四件事，總共花了 1 個半小時。</p>
+    <svg class="dash" viewBox="0 0 150 14" aria-hidden="true"><path d="M3 8 Q 20 2 38 8 T 74 8 T 110 8 T 147 7" fill="none" stroke="#e0785a" stroke-width="3.2" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="intro-card card wobbly reveal">
+    <p>📌 <strong>一句話版本：</strong>把儀器放在測點上 → 調水平 → 按一下自動讀數（5 筆、每 30 秒一筆）→ 抄錄拍照 → 搬到下一站。起點和終點都是同一個<span class="hl">基站（測點 0）</span>，用來檢查儀器在 1.5 小時內漂移了多少。</p>
+  </div>
+
+  <!-- 測站小旅行 -->
+  <h3 class="subhead reveal"><span class="pin"></span>測站小旅行：點點看每一站發生了什麼</h3>
+  <div class="tour card wobbly2 reveal">
+    <div class="tour-top">
+      <span class="tour-title">🗺️ 測線：測點 0 → 2 → 4 → … → 26 → 0</span>
+      <span class="tour-hint">點圓角小卡選站，或按 ← → 一站一站逛</span>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="選擇設站序"></div>
+    <div class="tour-body">
+      <div class="st-main" id="stMain" aria-live="polite"></div>
+      <div class="st-meta" id="stMeta"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;">
+      <button class="btn small plain" id="prevSt" type="button">← 上一站</button>
+      <span style="font-size:.86rem;color:var(--ink-soft);">紅底「?」代表該站有存疑讀數（全場共 6 筆）</span>
+      <button class="btn small" id="nextSt" type="button">下一站 →</button>
+    </div>
+  </div>
+
+  <!-- 四個步驟 -->
+  <h3 class="subhead blue reveal"><span class="pin"></span>每一站的四個步驟</h3>
+  <div class="steps">
+    <div class="step card wobbly reveal">
+      <div class="ico">📐</div>
+      <h4><em>STEP 1</em>架設與整平</h4>
+      <p>把儀器放在測點上，轉底下兩個腳螺絲，看 LED 箭頭把儀器調到水平。心得說：「這次只需要放在要測量的點然後調水平」。</p>
+    </div>
+    <div class="step card wobbly2 reveal">
+      <div class="ico">🔘</div>
+      <h4><em>STEP 2</em>一鍵自動讀數</h4>
+      <p>按一下按鈕，儀器就自己計時：每 30 秒記一筆，共 5 筆（2 分鐘）。每站讀數標準差約 0.001–0.014 mGal。</p>
+    </div>
+    <div class="step card wobbly reveal">
+      <div class="ico">📷</div>
+      <h4><em>STEP 3</em>抄錄與拍照</h4>
+      <p>把讀值抄到記錄表並拍照存證（兩張照片各記前後半段）。遇到格線遮住、字跡重疊、塗改，就在備註欄註明。</p>
+    </div>
+    <div class="step card wobbly2 reveal">
+      <div class="ico">🚶</div>
+      <h4><em>STEP 4</em>收儀、搬家</h4>
+      <p>移動到下一站，平均約 4 分 18 秒。量完測點 26 後走回另一端基站，再量一次收尾（花了 7 分 43 秒）。</p>
+    </div>
+  </div>
+
+  <div class="why">
+    <div class="why-note wobbly reveal"><b>🤔 為什麼頭尾都要量基站？</b>儀器彈簧會隨時間慢慢「漂移」。頭尾各量一次同一個點，兩個讀值相減就是總漂移量（本實驗 +0.00424 mGal）；假設漂移是直線，就能回推每一站該扣掉多少。</div>
+    <div class="why-note wobbly2 reveal"><b>🤔 為什麼每站要量 5 筆？</b>單筆讀數會受地面震動、風、儀器雜訊影響。連續量 5 筆再取平均，可以讓隨機誤差變小（平均的標準誤 = 標準差 ÷ √5）。</div>
+  </div>
+
+  <!-- 現場照片 -->
+  <h3 class="subhead green reveal"><span class="pin"></span>現場照片：點照片放大看</h3>
+  <div class="gallery">
+    <button class="gal-item reveal" type="button" data-cap="CG-6 正面：藍色外殼、螢幕、按鍵，底部是整平腳螺絲。">
+      <span class="ph"><img src="8e7bae97-4ba5-4885-bb95-3a4aafde914d.jpg" alt="CG-6 正面" loading="lazy"></span>
+      <span class="gc">CG-6 正面：螢幕、按鍵與藍色外殼</span>
+    </button>
+    <button class="gal-item reveal" type="button" data-cap="螢幕上正顯示一筆筆讀數與時間（畫面時間 01:47:18）。">
+      <span class="ph"><img src="e902770e-3714-4173-8b8c-e8d059cb9418.jpg" alt="CG-6 螢幕讀數" loading="lazy"></span>
+      <span class="gc">螢幕上正顯示一筆筆讀數與時間</span>
+    </button>
+    <button class="gal-item reveal" type="button" data-cap="測線沿著校園步道，旁邊拉著皮尺標示位置，同學在遠處架設下一站。">
+      <span class="ph"><img src="3e3d6f29-b1f7-487e-b4ce-e46d421d9146.jpg" alt="步道上的測線與皮尺" loading="lazy"></span>
+      <span class="gc">測線沿著步道，旁邊拉著皮尺</span>
+    </button>
+    <button class="gal-item reveal" type="button" data-cap="實驗場地一隅：石桌、石椅與石板步道，大家在旁邊討論下一步。">
+      <span class="ph"><img src="18b249b6-ad59-4e4b-9bd0-71f2a9782b3c.jpg" alt="實驗場地一隅" loading="lazy"></span>
+      <span class="gc">實驗場地一隅：石桌、石椅與步道</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ 02 儀器介紹 ============ -->
+<section id="instrument" class="sec">
+  <div class="sec-head reveal">
+    <span class="sec-num">02</span><h2>儀器介紹</h2>
+    <p class="sec-sub">這次的主角是 Scintrex CG-6 AUTOGRAV 相對重力儀。它不大、不重，卻能讀到 0.0001 mGal 的差別——身價據說要新台幣 400 多萬元！</p>
+    <svg class="dash" viewBox="0 0 150 14" aria-hidden="true"><path d="M3 8 Q 20 2 38 8 T 74 8 T 110 8 T 147 7" fill="none" stroke="#4a9fc4" stroke-width="3.2" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="inst-intro">
+    <div class="inst-text card wobbly reveal">
+      <h3>Scintrex CG-6 Autograv™</h3>
+      <span class="en">Canada・Scintrex Ltd.／2016 年上市・數位式相對重力儀</span>
+      <p>它量的不是「絕對重力」，而是<span class="hl">兩個地點之間的重力差</span>。讀值約 2446 mGal 是儀器的計數值，不是真正的重力值（真正的地表重力約 978,000 mGal）。</p>
+      <p>原理是<span class="hl">熔融石英彈簧＋靜電歸零</span>：質量塊被重力拉偏，儀器用靜電力把它拉回原位，回饋電壓越大代表重力越大。</p>
+      <p>使用上很簡單：放好、調水平、按一下，它就會自動計時並記錄讀值。網站記載的成本約新台幣 400 多萬元（討論估計值）。</p>
+    </div>
+    <figure class="polaroid inst-photo reveal">
+      <span class="tape blue"></span>
+      <button class="photo-btn" type="button" data-cap="實拍：CG-6 螢幕上正顯示一筆筆讀數與時間。">
+        <img src="e902770e-3714-4173-8b8c-e8d059cb9418.jpg" alt="Scintrex CG-6 螢幕讀數" loading="lazy">
+      </button>
+      <figcaption class="cap">現場實拍：CG-6 螢幕讀數</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="subhead blue reveal"><span class="pin"></span>規格翻牌：點一下卡片看答案</h3>
+  <div class="flips">
+    <button class="flip reveal" type="button" aria-label="讀數解析度，點我翻面">
+      <div class="flip-inner">
+        <div class="flip-face front"><span class="fi">🔬</span><span class="ft">讀數解析度</span><span class="fh">可以讀到多細？點我翻面</span></div>
+        <div class="flip-face back"><span class="fv">0.1 µGal</span><span class="fd">等於 0.0001 mGal。本實驗讀值都記到小數第 4 位，正好是這個解析度！</span></div>
+      </div>
+    </button>
+    <button class="flip reveal" type="button" aria-label="重複性，點我翻面">
+      <div class="flip-inner">
+        <div class="flip-face front"><span class="fi">🎯</span><span class="ft">重複性（標準差）</span><span class="fh">同一地點重複量，散得多開？</span></div>
+        <div class="flip-face back"><span class="fv">&lt; 5 µGal</span><span class="fd">原廠規格。本實驗每站 5 筆的標準差約 1–14 µGal，多數在規格附近；設站序 10 的 14 µGal 偏高，因為有一筆疑似筆誤。</span></div>
+      </div>
+    </button>
+    <button class="flip reveal" type="button" aria-label="觀測範圍，點我翻面">
+      <div class="flip-inner">
+        <div class="flip-face front"><span class="fi">🌍</span><span class="ft">觀測範圍</span><span class="fh">可以量多大的重力差？</span></div>
+        <div class="flip-face back"><span class="fv">8,000 mGal</span><span class="fd">全球適用，不需要重新歸零。本實驗沿測線只變化了約 0.18 mGal，對它來說是小蛋糕。</span></div>
+      </div>
+    </button>
+    <button class="flip reveal" type="button" aria-label="漂移，點我翻面">
+      <div class="flip-inner">
+        <div class="flip-face front"><span class="fi">🐌</span><span class="ft">儀器漂移</span><span class="fh">放著不動，讀值會不會自己跑掉？</span></div>
+        <div class="flip-face back"><span class="fv">&lt; 20 µGal/日</span><span class="fd">已補償後的殘餘漂移（未補償 &lt; 200 µGal/日）。本實驗首末基站換算約 66.6 µGal/日，比規格大，可能主要是潮汐而不是漂移。</span></div>
+      </div>
+    </button>
+    <button class="flip reveal" type="button" aria-label="自動改正，點我翻面">
+      <div class="flip-inner">
+        <div class="flip-face front"><span class="fi">🛠️</span><span class="ft">自動改正</span><span class="fh">儀器自己會做哪些修正？</span></div>
+        <div class="flip-face back"><span class="fv">傾角・溫度・潮汐</span><span class="fd">內建 ETGTAB 潮汐模型、傾角與溫度補償、漂移補償。這次實驗有沒有開啟這些設定，資料裡沒有記錄。</span></div>
+      </div>
+    </button>
+    <button class="flip reveal" type="button" aria-label="外型與環境，點我翻面">
+      <div class="flip-inner">
+        <div class="flip-face front"><span class="fi">🧳</span><span class="ft">外型與環境</span><span class="fh">帶著它出門容易嗎？</span></div>
+        <div class="flip-face back"><span class="fv">5.5 kg</span><span class="fd">高 21.5 cm，操作溫度 −40～+45 °C；兩顆 6.8 Ah 鋰電池約可用一整天。可接 7 吋平板（LYNX LG）、USB／Wi-Fi／藍牙／GPS。</span></div>
+      </div>
+    </button>
+  </div>
+
+  <h3 class="subhead green reveal"><span class="pin"></span>它是怎麼「感覺」到重力的？點步驟看說明</h3>
+  <div class="principle">
+    <div class="prin-tabs reveal">
+      <button class="ptab active" type="button" data-tab="p1"><span class="n">1</span>質量塊被重力拉偏</button>
+      <button class="ptab" type="button" data-tab="p2"><span class="n">2</span>靜電把它拉回原位</button>
+      <button class="ptab" type="button" data-tab="p3"><span class="n">3</span>電壓變成重力讀數</button>
+      <div class="prin-arrow">↑ 點上面三步驟，看它怎麼把重力變成數字</div>
+    </div>
+    <div class="prin-panel card wobbly2 reveal">
+      <div class="ppanel active" data-panel="p1">
+        <div class="big">⚖️</div>
+        <h4>① 質量塊被重力拉偏</h4>
+        <p>儀器裡面有一個小質量塊，掛在熔融石英彈簧上。重力會把它往下拉，就像掛在彈簧上的砝碼；重力變大一點，它就往下沉一點點。</p>
+      </div>
+      <div class="ppanel" data-panel="p2">
+        <div class="big">🧲</div>
+        <h4>② 靜電把它拉回原位</h4>
+        <p>質量塊兩側是電容式位移感測器。儀器偵測到質量塊偏離零位，就對電容器極板施加直流電壓，用靜電力把它「吸」回原本的位置——這就是「靜電歸零」。</p>
+      </div>
+      <div class="ppanel" data-panel="p3">
+        <div class="big">🔢</div>
+        <h4>③ 電壓變成重力讀數</h4>
+        <p>把質量塊拉回原位所需的回饋電壓與重力成正比，儀器把電壓換算成重力讀值（mGal，小數 4 位）。量測期間自動重複 5 次、每 30 秒一次，就是我們記錄表上的 5 筆讀數。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fact-row">
+    <div class="fact card wobbly reveal"><b>💡 讀值不是絕對重力</b>真實地表重力約 978,000 mGal，但 CSV 裡是 2446 左右。差異來自儀器零點偏移；我們只關心「兩次讀值相差多少」。</div>
+    <div class="fact card wobbly2 reveal"><b>💡 規格資料哪裡來？</b>原廠型錄與公開論文（Aly et al., 2020）。本實驗的儀器型號、序號、韌體與實際設定檔並沒有出現在資料夾中，屬待補資料。</div>
+    <div class="fact card wobbly reveal"><b>💡 為什麼讀值會漂？</b>石英彈簧老化、溫度改變、氣壓變化、搬運時的震動與傾斜，都會讓零點慢慢移動，所以要用基站重測來監測。</div>
+  </div>
+</section>
+
+<!-- ============ 03 資料處理 ============ -->
+<section id="data" class="sec">
+  <div class="sec-head reveal">
+    <span class="sec-num">03</span><h2>實驗資料處理</h2>
+    <p class="sec-sub">從 75 筆手抄讀數，到 15 站的修正後重力值。下面把每一步都變成可以動手玩的小實驗，試試看吧！</p>
+    <svg class="dash" viewBox="0 0 150 14" aria-hidden="true"><path d="M3 8 Q 20 2 38 8 T 74 8 T 110 8 T 147 7" fill="none" stroke="#e0785a" stroke-width="3.2" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="pipe">
+    <div class="pipe-step card wobbly reveal"><b>RAW</b><span>原始資料</span>75 筆讀數，不改原始檔</div>
+    <div class="pipe-step card wobbly2 reveal"><b>QC</b><span>品質檢核</span>檢查 30 秒間隔、離群值、存疑讀數</div>
+    <div class="pipe-step card wobbly reveal"><b>CORRECTIONS</b><span>漂移修正</span>用頭尾基站算漂移率，逐站扣除</div>
+    <div class="pipe-step card wobbly2 reveal"><b>PROCESSED</b><span>處理成果</span>修正後平均、相對基站 Δg</div>
+    <div class="pipe-step card wobbly reveal"><b>ANALYSIS</b><span>分析</span>看趨勢、找彎曲、檢查合理性</div>
+  </div>
+
+  <!-- 模擬自動讀數 -->
+  <div class="lab card wobbly reveal">
+    <div class="lab-head"><span class="tag">互動小實驗 ①</span><h3>模擬 CG-6 自動讀數</h3></div>
+    <p class="lab-desc">還原現場「按一下按鈕，每 30 秒記一筆、共 5 筆」的過程。下面的數值是模擬產生的（不是實測），每次按結果都不同。</p>
+    <div class="sim">
+      <div>
+        <div class="sim-slots" id="simSlots"></div>
+        <div class="sim-out">
+          <div>平均<b id="simMean">—</b></div>
+          <div>中位數<b id="simMed">—</b></div>
+          <div>標準差<b id="simStd">—</b></div>
+        </div>
+        <div style="margin-top:12px;"><button class="btn small" id="simStart" type="button">▶ 按一下開始讀數</button></div>
+      </div>
+      <div class="sim-side">
+        <p class="msg" id="simMsg">準備好了，按下左邊的按鈕試試看！</p>
+        <p>💡 現場的 5 筆讀數間隔 30 秒，整站剛好 2 分鐘。<br>💡 標準差 0.001 mGal 就是 1 µGal（微伽）。<br>💡 把 5 筆取平均，平均值的標準誤會縮小成標準差的 1/√5 ≈ 0.45 倍。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 漂移修正計算機 -->
+  <div class="lab card wobbly2 reveal">
+    <div class="lab-head"><span class="tag">互動小實驗 ②</span><h3>漂移修正計算機</h3></div>
+    <p class="lab-desc">拖動滑桿選一站，看看它的「修正量」和「修正後平均」是怎麼算出來的。漂移率 = 0.00424 mGal ÷ 5499 秒 = 7.710493×10⁻⁷ mGal/s。</p>
+    <div class="calc">
+      <div>
+        <span class="calc-badge" id="calcBadge">設站序 1</span>
+        <input class="calc-range" id="calcRange" type="range" min="0" max="14" step="1" value="4" aria-label="選擇設站序">
+        <div class="calc-ticks"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>11</span><span>13</span><span>15</span></div>
+        <div class="calc-formula" id="calcFormula"></div>
+      </div>
+      <div class="calc-out">
+        <div>經過秒數<b id="calcE">—</b><small id="calcEsmall" style="font-size:.76rem;color:var(--ink-soft);"></small></div>
+        <div>修正量<b id="calcCorr">—</b></div>
+        <div>修正後平均<b id="calcRes">—</b></div>
+        <div>相對基站 Δg<b id="calcDg">—</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 圖表 -->
+  <div class="lab card wobbly reveal">
+    <div class="lab-head"><span class="tag">互動小實驗 ③</span><h3>沿測線的重力變化圖</h3></div>
+    <p class="lab-desc">切換不同模式，看看 15 個設站的讀值怎麼變化；把滑鼠移到點上（手機可點一下）看數值。</p>
+    <div class="chart-btns" role="group" aria-label="圖表模式">
+      <button class="cbtn active" type="button" data-mode="corrected">修正後</button>
+      <button class="cbtn" type="button" data-mode="typo">更正筆誤後</button>
+      <button class="cbtn" type="button" data-mode="raw">原始平均（未修正）</button>
+      <button class="cbtn" type="button" data-mode="dg">相對基站 Δg</button>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chartSvg" viewBox="0 0 760 390" role="img" aria-label="沿測線的重力讀值折線圖"></svg>
+      <div class="chart-tip" id="chartTip"></div>
+    </div>
+    <div class="chart-note" id="chartNote"></div>
+  </div>
+
+  <!-- 成果表 -->
+  <div class="lab card wobbly2 reveal">
+    <div class="lab-head"><span class="tag">成果表</span><h3>15 個設站的完整處理結果</h3></div>
+    <div class="table-tools">
+      <button class="switch" id="fixSwitch" type="button" aria-pressed="false"><span class="knob"></span>切換：更正筆誤後數值</button>
+      <span style="font-size:.86rem;color:var(--ink-soft);">打開後，設站序 5（測點 8）與 10（測點 18）的疑似筆誤會改成 .4263 與 .3661，其他站不變。</span>
+    </div>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>設站序</th><th>測點</th><th>中間時間</th><th>5 筆平均 (mGal)</th><th>修正量 (mGal)</th><th>修正後平均 (mGal)</th><th>相對基站 Δg (mGal)</th><th>存疑</th></tr></thead>
+        <tbody id="dataBody"></tbody>
+      </table>
+    </div>
+    <p class="table-foot">＊主成果保留原始登錄值不剔除、不更正；「更正筆誤後」只是替代情境。原始讀數：<code>1202_readings.csv</code>；完整成果：<code>1202_gravity_processed.csv</code>；處理程式：<code>process_1202_gravity.py</code>。</p>
+  </div>
+
+  <!-- 發現 -->
+  <h3 class="subhead reveal"><span class="pin"></span>處理完，我們發現了什麼？</h3>
+  <div class="findings">
+    <div class="find card wobbly reveal"><span class="fn">0.183 mGal</span><h4>沿測線一路下降</h4><p>修正後讀值從基站 2446.47700 降到測點 26 的 2446.29379 mGal。</p></div>
+    <div class="find card wobbly2 reveal"><span class="fn">6 筆</span><h4>存疑讀數</h4><p>格線遮住、字跡重疊、塗改或疑似筆誤，分布在設站序 2、5、6、8、10、14。其中 .4163 與 .3961 最像筆誤。</p></div>
+    <div class="find card wobbly reveal"><span class="fn">66.6 µGal/日</span><h4>閉合差比漂移規格大</h4><p>首末基站差 4.24 µGal／91.65 分鐘，換算比 CG-6 殘餘漂移 &lt; 20 µGal/日 大很多，可能主要來自地球潮汐。</p></div>
+    <div class="find card wobbly2 reveal"><span class="fn">≈ 0.03 mGal</span><h4>剖面有一點彎曲</h4><p>直線擬合後仍有平滑的二次彎曲，可能是潮汐等時間效應，也可能是真實地形／密度變化，需要更多資料才能分開。</p></div>
+  </div>
+</section>
+
+<!-- ============ 04 實驗心得 ============ -->
+<section id="thoughts" class="sec">
+  <div class="sec-head reveal">
+    <span class="sec-num">04</span><h2>實驗心得</h2>
+    <p class="sec-sub">以下文字取自資料夾裡的 <code>實驗心得_作業12.txt</code>，原文照貼，沒有改字。</p>
+    <svg class="dash" viewBox="0 0 150 14" aria-hidden="true"><path d="M3 8 Q 20 2 38 8 T 74 8 T 110 8 T 147 7" fill="none" stroke="#5e9e6e" stroke-width="3.2" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="thought-wrap">
+    <div class="paper-note reveal" id="paperNote">
+      <p class="pn-title">📒 實驗心得_作業12.txt</p>
+      <p class="pn-body"><span class="hl">這一個實驗讓我學習到現在是如何去測量重力值，我完全想不到這一台不大的儀器就要約400多萬台幣，但它的使用上是真的簡單很多，上次的震測實驗雖也沒奪麻煩，但就是比這次麻煩一些，</span>這次只需要放在要測量的點然後調水平，再按一個按鈕他就可以自己計時並記錄數值。<span class="hl">他把測量數值這件事變得簡單，讓人只要將心力用在後續的實驗資料處理。</span>所以這次實驗對我來說最重要的地方是<span class="hl">如何去處理數據，將其變成給人看的結果。</span></p>
+    </div>
+
+    <div class="side-note">
+      <div class="side-card card wobbly reveal">
+        <span class="big-emoji">✏️</span>
+        <h4>想看重點？</h4>
+        <p>按下面的按鈕，螢光筆會自動幫你把心得裡的三個重點畫起來。</p>
+        <div style="margin-top:12px;"><button class="btn small" id="hlBtn" type="button">✏️ 幫我畫重點</button></div>
+      </div>
+      <div class="side-card card wobbly2 reveal">
+        <span class="big-emoji">💭</span>
+        <h4>小編一句話</h4>
+        <p>儀器把「量測」變簡單了，真正花心思的地方，是把一堆數字變成看得懂、說得出來的故事——這個網站就是試著把它變成給人看的結果。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 對話紀錄 ============ -->
+<section id="chat" class="sec">
+  <div class="sec-head reveal">
+    <span class="sec-num">05</span><h2>對話紀錄</h2>
+    <p class="sec-sub">這份網站和前面的資料整理，是 2026-12-20 這天我和 AI 助手一步一步討論出來的。下面是完整的對話紀錄。</p>
+    <svg class="dash" viewBox="0 0 150 14" aria-hidden="true"><path d="M3 8 Q 20 2 38 8 T 74 8 T 110 8 T 147 7" fill="none" stroke="#4a9fc4" stroke-width="3.2" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="chat-intro card wobbly reveal">
+    💬 從左到右、由上往下讀：<strong>「我」</strong>是使用者，<strong>「AI 小幫手」</strong>是協助整理資料、寫程式與製作網站的助手。為了方便閱讀，長回覆以條列與小表格重排，內容與對話一致。
+  </div>
+
+  <div class="chat-log">
+
+    <!-- Turn 1 -->
+    <div class="msg user reveal">
+      <div class="avatar">我</div>
+      <div class="bubble"><div class="who"><span class="turn">第 1 輪</span>使用者</div>
+        <p>閱讀完資料夾裡的內容後生成一個read.md檔</p>
+      </div>
+    </div>
+    <div class="msg ai reveal">
+      <div class="avatar">AI</div>
+      <div class="bubble"><div class="who"><span class="turn">第 1 輪</span>AI 小幫手</div>
+        <p>已建立 <code>C:\Users\howar\OneDrive\桌面\地物作業12\read.md</code>。</p>
+        <p>資料夾內容與整理重點：</p>
+        <p><strong>檔案結構</strong></p>
+        <ul>
+          <li><code>1202_readings.csv</code>：75 筆原始讀數（15 個設站，每站 5 筆、間隔 30 秒），測點 0 為基站，在實驗首尾各量一次，用於監測漂移。</li>
+          <li><code>1202_station_means.csv</code>：各站平均、中位數、樣本標準差與存疑讀數筆數（共 6 筆，分布於設站 2、5、6、8、10、14）。</li>
+          <li><code>1202_station_means---重力資料處理.csv</code>：在測站統計表右側新增漂移修正欄位；目前只有前兩列填有數值。</li>
+        </ul>
+        <p><strong>read.md 內容</strong></p>
+        <ul>
+          <li>三個檔案的欄位說明、資料量與照片來源對照。</li>
+          <li>6 筆有備註的讀數（格線遮住、塗改、疑似筆誤）逐筆列表。</li>
+          <li>完整測站統計表。</li>
+          <li>漂移修正參數：總漂移 0.00424 mGal、經過 5499 秒、漂移率 7.71049E-07 mGal/s，以及依同一方法補算出的 15 站修正量表（第 2 列與原檔的 0.000289915 相符，基站重測修正後回到 2446.47700）。</li>
+          <li>處理流程摘要與觀察（漂移率約 0.00278 mGal/小時；測站 2 與 3 修正後幾乎相同，未見下降趨勢）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Turn 2 -->
+    <div class="msg user reveal">
+      <div class="avatar">我</div>
+      <div class="bubble"><div class="who"><span class="turn">第 2 輪</span>使用者</div>
+        <p>詳述實驗的流程</p>
+      </div>
+    </div>
+    <div class="msg ai reveal">
+      <div class="avatar">AI</div>
+      <div class="bubble"><div class="who"><span class="turn">第 2 輪</span>AI 小幫手</div>
+        <p>已把「實驗流程詳述」章節補進 <code>read.md</code>，摘要如下（時間與數值皆由 <code>1202_readings.csv</code> 的時間戳和讀數還原）：</p>
+        <p><strong>一、實驗設計</strong></p>
+        <ul>
+          <li><strong>目的</strong>：用相對重力儀沿測線逐點量測，取得各測點相對基站的微小重力差，並在首尾重複量測基站以監測儀器漂移。</li>
+          <li><strong>測點</strong>：編號 0–26，只量偶數（0, 2, 4, …, 26），編號每次 +2（研判為 2 m 等間距）。測點 0 是<strong>基站</strong>，位在測線一端；2–26 是 13 個中間測點。</li>
+          <li><strong>順序</strong>：基站 0 → 測點 2、4、…、26 → 返回基站 0，合計 <strong>15 個設站</strong>。</li>
+          <li><strong>重複讀數</strong>：每站連續讀 <strong>5 筆、間隔 30 秒</strong>（每站 2 分鐘），以平均為該站讀值，另算中位數與標準差檢查異常。</li>
+        </ul>
+        <p><strong>二、現場逐站流程</strong></p>
+        <ol>
+          <li><strong>架設整平</strong>：儀器置於測點，定心整平後開始讀數。</li>
+          <li><strong>讀取</strong>：每 30 秒一筆，連續 5 筆，記錄時間與讀值。</li>
+          <li><strong>紀錄與拍照</strong>：抄錄於記錄表並拍照；照片 <code>…-1.jpg</code> 涵蓋設站序 1–10、<code>…-2.jpg</code> 涵蓋 11–15。遇格線遮擋、字跡重疊、塗改於備註註明，全場共 <strong>6 筆</strong>（設站序 2、5、6、8、10、14）。</li>
+          <li><strong>遷站</strong>：收儀、移動、重新架設整平。中間站間隔約 <strong>3 分 37 秒～5 分 14 秒，平均約 4 分 18 秒</strong>；測點 26 結束後返回基站間隔 <strong>7 分 43 秒</strong>，明顯較長，與返回測線另一端基站相符。</li>
+          <li><strong>全程</strong>：01:53:43 第一筆至 03:27:22 最後一筆，共約 <strong>1 小時 33 分 39 秒</strong>。</li>
+        </ol>
+        <p><strong>三、基站重複量測與漂移修正</strong></p>
+        <ul>
+          <li>設站序 1 與 15 同為測點 0，量測方式與中間站相同（5 筆、30 秒間隔）。</li>
+          <li>兩次平均：<strong>2446.47700</strong> 與 <strong>2446.48124 mGal</strong> → 總漂移量 <strong>+0.00424 mGal</strong>。</li>
+          <li>兩次中間時間 01:54:43 → 03:26:22，經過 <strong>5499 秒（01:31:39）</strong> → 漂移率 <strong>7.71049×10⁻⁷ mGal/s</strong>（約 0.00278 mGal/小時）。</li>
+          <li>採<strong>線性漂移假設</strong>：以首次基站中間時間為零點，各站修正量 = 漂移率 × 經過秒數；修正後 = 平均讀值 − 修正量。結束時基站修正後回到 2446.47700，與起始一致，驗證線性假設合理。</li>
+        </ul>
+        <p><strong>四、逐站時序（節錄）</strong></p>
+        <table class="chat-table">
+          <tr><th>設站序</th><th>測點</th><th>首筆</th><th>末筆</th><th>與前站末筆間隔</th><th>修正後平均 (mGal)</th><th>相對基站差 (mGal)</th></tr>
+          <tr><td>1</td><td>0</td><td>01:53:43</td><td>01:55:43</td><td>—</td><td>2446.47700</td><td>0.00000</td></tr>
+          <tr><td>2</td><td>2</td><td>01:59:59</td><td>02:01:59</td><td>00:04:16</td><td>2446.44045</td><td>−0.03655</td></tr>
+          <tr><td>3</td><td>4</td><td>02:05:46</td><td>02:07:46</td><td>00:03:47</td><td>2446.43954</td><td>−0.03746</td></tr>
+          <tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+          <tr><td>13</td><td>24</td><td>03:09:35</td><td>03:11:35</td><td>00:04:55</td><td>2446.29961</td><td>−0.17739</td></tr>
+          <tr><td>14</td><td>26</td><td>03:15:39</td><td>03:17:39</td><td>00:04:04</td><td>2446.29379</td><td>−0.18321</td></tr>
+          <tr><td>15</td><td>0</td><td>03:25:22</td><td>03:27:22</td><td>00:07:43</td><td>2446.47700</td><td>0.00000</td></tr>
+        </table>
+        <p class="small">（完整 15 列在 <code>read.md</code> 第六節。）</p>
+        <p><strong>五、室內整理流程</strong></p>
+        <ol>
+          <li>照片讀值登錄、標註疑慮讀數（6 筆）。</li>
+          <li>每站 5 筆算平均、中位數、樣本標準差，累計存疑筆數；目前統計仍採原始登錄值，未剔除或更正存疑讀數。</li>
+          <li>以首末基站求漂移率，逐站計算修正量與修正後平均（處理表目前僅前兩列已填）。</li>
+          <li>後續可做：更正/剔除存疑讀數後重算、以修正後讀值扣基站得相對重力變化 Δg（沿測線降至約 −0.183 mGal）；若要做自由空氣/布格修正，仍需高程與座標資料，資料夾內沒有。</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Turn 3 -->
+    <div class="msg user reveal">
+      <div class="avatar">我</div>
+      <div class="bubble"><div class="who"><span class="turn">第 3 輪</span>使用者</div>
+        <p>https://howard50311-ops.github.io/1202Gravity/?utm_source=chatgpt.com<br>再加上這網站是我做實驗當下做的網站</p>
+      </div>
+    </div>
+    <div class="msg ai reveal">
+      <div class="avatar">AI</div>
+      <div class="bubble"><div class="who"><span class="turn">第 3 輪</span>AI 小幫手</div>
+        <p>已讀取網站（<a href="https://howard50311-ops.github.io/1202Gravity/" target="_blank" rel="noopener">howard50311-ops.github.io/1202Gravity</a>）及其 GitHub README，並把內容整合進 <code>read.md</code>，新增「專案網站（實驗當下建立）與外業資料對照」章節，同時更新儀器資訊。</p>
+        <p><strong>網站重點</strong></p>
+        <ul>
+          <li><strong>儀器</strong>：Scintrex CG-6 AUTOGRAV 數位式相對重力儀；網站提醒讀值不可直接當成完成改正的絕對重力值。</li>
+          <li><strong>設計理念</strong>：以<strong>閉合迴圈 + 定時回測</strong>建立同一測站的<strong>重力時間序列</strong>，重點在追蹤讀值隨時間的變化，而不只比較不同位置的重力差。</li>
+          <li><strong>改正項目</strong>：地球潮汐（依觀測時間與位置用潮汐模型改正，記錄模型版本與正負號慣例）；儀器漂移（以閉合迴圈與同站重測估計，網站明確強調<strong>不應未檢查就假設為線性</strong>，閉合差可能含潮汐或真實重力變化）。</li>
+          <li><strong>資料層級</strong>：Raw → QC → Corrections → Processed → Analysis，全部保留可追溯。</li>
+          <li><strong>待補清單</strong>：座標高程、儀器序號韌體、迴圈路線、潮汐模型、品質門檻、精度目標等；且聲明網站為初版討論紀錄，非正式計畫或實測成果。</li>
+        </ul>
+        <p><strong>與資料夾實測資料的對照</strong></p>
+        <table class="chat-table">
+          <tr><th>項目</th><th>網站構想</th><th>實測資料</th></tr>
+          <tr><td>觀測幾何</td><td>閉合迴圈、可多圈重複</td><td>單一測線、單圈（基站 → 測點 2–26 → 返回基站）</td></tr>
+          <tr><td>定時回測</td><td>定時回 A 或重複迴圈</td><td>僅基站首尾各一次，間隔 91 分 39 秒</td></tr>
+          <tr><td>每站讀數</td><td>待補</td><td>5 筆、間隔 30 秒</td></tr>
+          <tr><td>座標/高程/時區</td><td>列為必記</td><td>CSV 皆無</td></tr>
+          <tr><td>異常註記</td><td>天候、振動、交通</td><td>僅記字跡/塗改/疑似筆誤</td></tr>
+          <tr><td>漂移模型</td><td>不預設線性</td><td>處理表直接採線性（0.00424 mGal / 5499 s）</td></tr>
+          <tr><td>潮汐改正</td><td>必要項目之一</td><td>尚未進行</td></tr>
+        </table>
+        <p><strong>特別提醒（也已寫入）</strong>：目前處理表把首末基站差值 <strong>0.00424 mGal 全部視為儀器漂移</strong>，但依網站說明，這個閉合差可能同時含<strong>地球潮汐</strong>（1.5 小時內固體潮變化可達 0.01 mGal 量級，與此差值相當）及環境因素。因此現有「修正後」數值宜視為僅做線性閉合改正的初步結果，建議先算潮汐改正再評估漂移；且單圈、僅兩個基站點也無法檢驗漂移是否為線性。</p>
+      </div>
+    </div>
+
+    <!-- Turn 4 -->
+    <div class="msg user reveal">
+      <div class="avatar">我</div>
+      <div class="bubble"><div class="who"><span class="turn">第 4 輪</span>使用者</div>
+        <p>介紹這實驗所使用的儀器</p>
+      </div>
+    </div>
+    <div class="msg ai reveal">
+      <div class="avatar">AI</div>
+      <div class="bubble"><div class="who"><span class="turn">第 4 輪</span>AI 小幫手</div>
+        <p>已在 <code>read.md</code> 末尾新增「附錄：實驗儀器介紹 — Scintrex CG-6 AUTOGRAV」，並把原廠規格與本實驗資料做了對照。</p>
+        <p><strong>儀器概要</strong></p>
+        <ul>
+          <li><strong>型號</strong>：Scintrex CG-6 Autograv™ Gravity Meter（加拿大 Scintrex，2016 年上市，為 CG-3/3M/5 的後繼機型）。</li>
+          <li><strong>類型</strong>：數位式<strong>相對重力儀</strong>，量測測站間重力差；讀值含儀器零點偏移，不是絕對重力（真實地表重力約 9.78×10⁵ mGal，本實驗讀值約 2446 mGal 是儀器計數值）。</li>
+          <li><strong>原理</strong>：熔融石英彈簧＋靜電歸零。質量塊偏移由電容位移計偵測，回饋電壓施加靜電力拉回零位，電壓與重力成正比；彈簧老化、溫度、氣壓、搬運震動會造成漂移，故需重複觀測監測。</li>
+        </ul>
+        <p><strong>原廠主要規格（整理自型錄／公開文獻）</strong></p>
+        <table class="chat-table">
+          <tr><th>項目</th><th>規格</th></tr>
+          <tr><td>讀數解析度</td><td><strong>0.1 µGal</strong>（= 0.0001 mGal）</td></tr>
+          <tr><td>標準差（重複性）</td><td>&lt; 5 µGal</td></tr>
+          <tr><td>觀測範圍</td><td>全球 <strong>8,000 mGal</strong>（不需重新歸零）</td></tr>
+          <tr><td>殘餘漂移</td><td><strong>&lt; 20 µGal/day</strong>（未補償 &lt; 200 µGal/day）</td></tr>
+          <tr><td>自動改正</td><td>傾角、溫度、潮汐（內建 ETGTAB）、漂移等</td></tr>
+          <tr><td>操作溫度</td><td>−40 ～ +45 °C（高溫版可至 +55 °C）</td></tr>
+          <tr><td>重量／尺寸</td><td>約 5.5 kg；高 21.5 cm；感測器高度距底盤 6.6 cm</td></tr>
+          <tr><td>操作／通訊</td><td>7 吋 Windows 平板＋LYNX LG 軟體（選配）、USB／Wi-Fi／Bluetooth／內建 GPS、2×6.8 Ah 鋰電池</td></tr>
+          <tr><td>整平</td><td>兩個腳螺絲＋LED 箭頭指示</td></tr>
+        </table>
+        <p><strong>與本實驗資料的對應</strong></p>
+        <ul>
+          <li>CSV 讀值記到小數第 4 位（0.0001 mGal），與 CG-6 的 0.1 µGal 解析度相符。</li>
+          <li>每站 5 筆、間隔 30 秒，符合 CG-6 自動重複讀數作業；每站標準差 1–14 µGal，大致在儀器 &lt; 5 µGal 規格附近，設站序 10（14.3 µGal）偏高且該站正有疑似筆誤讀數。</li>
+          <li><strong>重要觀察</strong>：首末基站閉合差 4.24 µGal／91.65 分鐘，換算約 <strong>66.6 µGal/day</strong>，遠大於原廠殘餘漂移 &lt; 20 µGal/day，也大於文獻中 CG-6 實測的 2–3 µGal/day。這表示閉合差若在潮汐未改正的狀態下量測，<strong>主要可能來自地球潮汐</strong>（固體潮振幅可達 ±300 µGal），而非單純儀器漂移；目前處理表把 0.00424 mGal 全當漂移修正，是後續最需要檢討的地方。</li>
+          <li>儀器序號／韌體、自動改正是否啟用、傾角溫度品質指標等均未在 CSV 記錄，仍屬網站所列待補資料。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Turn 5 -->
+    <div class="msg user reveal">
+      <div class="avatar">我</div>
+      <div class="bubble"><div class="who"><span class="turn">第 5 輪</span>使用者</div>
+        <p>將實驗的資料處理</p>
+      </div>
+    </div>
+    <div class="msg ai reveal">
+      <div class="avatar">AI</div>
+      <div class="bubble"><div class="who"><span class="turn">第 5 輪</span>AI 小幫手</div>
+        <p>已完成資料處理，實際執行並產出成果檔與處理程式，也把完整流程寫進 <code>read.md</code>。</p>
+        <p><strong>產出檔案</strong></p>
+        <table class="chat-table">
+          <tr><th>檔案</th><th>內容</th></tr>
+          <tr><td><code>process_1202_gravity.py</code></td><td>處理程式（Python 3.15、僅標準庫，可一鍵重跑）</td></tr>
+          <tr><td><code>1202_station_means---重力資料處理.csv</code></td><td>原處理表已補齊全部 15 列的經過時間、秒數、修正量、修正後值（前兩列原值保留）</td></tr>
+          <tr><td><code>1202_gravity_processed.csv</code></td><td>整理後成果表，新增標準誤、相對基站差、筆誤更正情境</td></tr>
+          <tr><td><code>read.md</code></td><td>新增「實驗資料處理」章節</td></tr>
+        </table>
+        <p><strong>處理流程</strong></p>
+        <ol>
+          <li><strong>QC</strong>：75 筆讀數、每站 5 筆間隔 30 秒全數無誤；重算平均/中位數/樣本標準差與原統計表完全相符（&lt;5×10⁻⁶ mGal）；每站平均標準誤 0.0005–0.0064 mGal。</li>
+          <li><strong>離群檢定（Grubbs, n=5）</strong>：設站序 10 第 4 筆（.3961，疑似 .3661）顯著；設站序 13 第 4 筆（.2996，無備註）也略達顯著但僅偏 −0.0035 mGal；設站序 5 第 1 筆（.4163，疑似 .4263）因樣本小未達顯著，但仍依備註列為疑似筆誤。</li>
+          <li><strong>筆誤更正情境</strong>：5 站 .4163→.4263（平均 +0.00200，標準差 0.00405→0.00139）；10 站 .3961→.3661（平均 −0.00600，標準差 0.01425→0.00269）。主成果仍保留原值，替代值另列。</li>
+          <li><strong>線性漂移修正</strong>：總漂移 +0.00424 mGal／5499 s，漂移率 7.710493×10⁻⁷ mGal/s；修正量 = 漂移率 × 經過秒數；修正後 = 平均 − 修正量；並傳播基站標準誤得到各站修正後標準誤 0.0011–0.0065 mGal。</li>
+        </ol>
+        <p><strong>主要結果</strong></p>
+        <ul>
+          <li>修正後讀值由基站 2446.47700 降至測點 26 的 2446.29379 mGal，<strong>沿測線下降 0.18321 mGal</strong>。</li>
+          <li>相鄰測點差值介於 −0.0009 ～ −0.0281 mGal，並不均勻。</li>
+          <li><strong>趨勢診斷</strong>：直線擬合 RMS 0.0117 mGal；二次擬合 RMS 0.0059 mGal，呈現約 0.03 mGal 的平滑下凹彎曲（更正筆誤後降至 0.0056）。這可能來自非線性時間效應（最可能為固體潮，因測點依時間順序施測）或真實地形/密度變化，缺乏座標高程與潮汐改正無法分離。</li>
+          <li><strong>合理性警訊</strong>：4.24 µGal／91.65 分鐘 ≈ <strong>66.6 µGal/day</strong>，超過 CG-6 原廠殘餘漂移 &lt;20 µGal/day 規格，也遠大於文獻實測 2–3 µGal/day，暗示閉合差主要可能來自<strong>潮汐</strong>而非儀器漂移；目前「修正後」僅為線性閉合改正的初步成果。</li>
+        </ul>
+        <p><strong>尚未完成（資料限制）</strong>：潮汐改正（缺日期時區、座標、模型）、非線性漂移檢核（僅首尾兩次基站）、氣壓/海潮/地下水、緯度/高程/布格/地形改正、儀器自動改正是否啟用，均已列於 <code>read.md</code>。</p>
+      </div>
+    </div>
+
+    <!-- Turn 6 -->
+    <div class="msg user reveal">
+      <div class="avatar">我</div>
+      <div class="bubble"><div class="who"><span class="turn">第 6 輪</span>使用者</div>
+        <p>製作一個淺色系手繪風，有互動元素的網站， 要有實驗過程，儀器介紹，實驗資料處理，實驗心得，實驗心得用資料夾裡名為"實驗心得_作業12"裡的內容，要簡單易懂，並在最後面貼上我和你的對話紀錄。</p>
+      </div>
+    </div>
+    <div class="msg ai reveal">
+      <div class="avatar">AI</div>
+      <div class="bubble"><div class="who"><span class="turn">第 6 輪</span>AI 小幫手</div>
+        <p>已建立 <code>index.html</code>（搭配 <code>style.css</code>、<code>script.js</code>）：淺色手繪風的單頁網站，用瀏覽器直接打開就能看，也可以放上 GitHub Pages。</p>
+        <ul>
+          <li><strong>實驗過程</strong>：測站小旅行（點選 15 個設站看當站 5 筆讀數與備註）、四個步驟卡片、為什麼要量基站與 5 筆、現場照片藝廊（點照片放大）。</li>
+          <li><strong>儀器介紹</strong>：CG-6 自介、可翻面的規格卡、三步驟原理解說（點分頁切換）、與實驗資料的對應。</li>
+          <li><strong>實驗資料處理</strong>：流程圖、模擬 CG-6 自動讀數、漂移修正計算機（拖滑桿）、互動折線圖（可切換四種模式）、成果表（可切換更正筆誤後數值）、四個發現。</li>
+          <li><strong>實驗心得</strong>：原文照貼 <code>實驗心得_作業12.txt</code>，附「幫我畫重點」按鈕。</li>
+          <li><strong>對話紀錄</strong>：就是您現在看到的這一區，完整收錄到這則訊息為止。</li>
+        </ul>
+        <p>若要在 GitHub Pages 上使用，記得把 <code>index.html</code>、<code>style.css</code>、<code>script.js</code> 與現場照片一起上傳，且檔名保持一致。</p>
+      </div>
+    </div>
+
+  </div>
+  <p class="chat-end">對話結束</p>
+</section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer>
+  <svg class="foot-wave" viewBox="0 0 1120 26" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M4 14 Q 40 2 80 14 T 160 14 T 240 14 T 320 14 T 400 14 T 480 14 T 560 14 T 640 14 T 720 14 T 800 14 T 880 14 T 960 14 T 1040 14 T 1116 14" fill="none" stroke="#d9d0bd" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="foot-logo">🪨 1202 重力實驗小站</div>
+  <div class="foot-links">
+    <a href="https://howard50311-ops.github.io/1202Gravity/" target="_blank" rel="noopener">實驗當下做的專案網站</a>
+    <a href="https://github.com/howard50311-ops/1202Gravity" target="_blank" rel="noopener">GitHub Repository</a>
+    <a href="read.md">read.md 完整紀錄</a>
+  </div>
+  <p class="foot-note">資料來源：<code>1202_readings.csv</code>、<code>1202_station_means.csv</code>、<code>1202_gravity_processed.csv</code>、<code>實驗心得_作業12.txt</code>、專案網站與 Scintrex CG-6 原廠型錄／公開文獻。現場照片為實驗時拍攝。<br>手繪風互動網頁・2026-12-20</p>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到頂端">↑</button>
+
+<!-- ============ Lightbox ============ -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="照片放大檢視">
+  <div class="lb-box">
+    <button class="lb-close" id="lbClose" type="button" aria-label="關閉">✕</button>
+    <img id="lbImg" src="" alt="放大的現場照片">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
